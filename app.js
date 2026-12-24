@@ -8,7 +8,7 @@ try { const c = JSON.parse(localStorage.getItem('kh-cart')); if (Array.isArray(c
 const modelLabel = id => { const m = shop.models.find(m => m.id === id); return m ? `${m.name} ${m.years}` : ''; };
 const fits = p => !model || !p.models.length || p.models.includes(model);
 const has = key => cart.includes(key);
-const price = p => p.price ? `${p.price} جنيه` : 'السعر على التليفون';
+const price = () => 'السعر على الواتساب'; // صاحب الموقع مش بيعرض أسعار
 
 function toggle(key) {
   cart = has(key) ? cart.filter(k => k !== key) : [...cart, key];

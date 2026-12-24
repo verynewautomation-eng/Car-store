@@ -15,7 +15,7 @@ async function api(path, o = {}) {
 function list() {
   const q = $('#find').value.trim();
   $('#list').innerHTML = parts.filter(p => `${p.name} ${p.also} ${p.code}`.includes(q)).map(p =>
-    `<button type="button" class="item" data-code="${esc(p.code)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.name)} (${esc(p.code)})<br>${p.price ? esc(p.price) + ' جنيه' : 'من غير سعر'}${p.available ? '' : '، اتباعت'}</span></button>`).join('');
+    `<button type="button" class="item" data-code="${esc(p.code)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.name)} (${esc(p.code)})<br>${p.available ? 'موجودة' : 'اتباعت'}</span></button>`).join('');
 }
 
 async function load() {
@@ -33,7 +33,7 @@ function edit(p) {
   f.category.innerHTML = shop.categories.map(c => `<option>${esc(c)}</option>`).join('');
   $('#models').querySelectorAll('label').forEach(l => l.remove());
   $('#models').insertAdjacentHTML('beforeend', shop.models.map(m => `<label><input type="checkbox" name="m" value="${m.id}"> ${esc(m.name)} ${esc(m.years)}</label>`).join(''));
-  for (const k of ['name', 'also', 'category', 'desc', 'price']) if (p) f.elements[k].value = p[k] ?? '';
+  for (const k of ['name', 'also', 'category', 'desc']) if (p) f.elements[k].value = p[k] ?? '';
   f.elements.available.checked = p ? p.available : true;
   f.querySelectorAll('[name=m]').forEach(c => c.checked = !!p && p.models.includes(c.value));
   show('edit'); say(''); scrollTo(0, 0);
@@ -74,7 +74,7 @@ $('#edit').addEventListener('submit', async e => {
     const row = {
       code, name: f.elements.name.value.trim(), also: f.elements.also.value.trim(), category: f.elements.category.value,
       models: [...f.querySelectorAll('[name=m]:checked')].map(c => c.value), desc: f.elements.desc.value.trim(),
-      price: f.elements.price.value ? Number(f.elements.price.value) : null, available: f.elements.available.checked,
+      available: f.elements.available.checked,
       image: file ? await upload(file, code) : current.image,
     };
     const done = await api(current ? `/rest/v1/parts?code=eq.${code}` : '/rest/v1/parts',
