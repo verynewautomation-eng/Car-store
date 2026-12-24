@@ -15,6 +15,7 @@ create policy add_parts on public.parts for insert to authenticated
 create policy edit_parts on public.parts for update to authenticated
   using (exists (select 1 from public.admins where user_id = (select auth.uid())))
   with check (exists (select 1 from public.admins where user_id = (select auth.uid())));
+revoke all on public.parts, public.admins from anon, authenticated;
 grant select on public.parts to anon, authenticated;
 grant insert, update on public.parts to authenticated;
 grant select on public.admins to authenticated;
