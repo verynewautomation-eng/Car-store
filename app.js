@@ -33,6 +33,7 @@ function render() {
   document.querySelectorAll('[data-item]').forEach(b => { const on = has(b.dataset.item); b.classList.toggle('in', on); b.textContent = on ? 'في طلبك' : 'ضيف'; });
   document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
   document.querySelectorAll('#models button').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === model));
+  $('#waLink').hidden = true; // الرسالة القديمة مابقتش مطابقة للسلة
   $('#bar').hidden = !cart.length;
   $('#bar').textContent = `راجع طلبك وابعته (${cart.length})`;
   $('#lines').innerHTML = cart.map(k => `<li><span>${esc(nameOf(k))}</span><button type="button" data-add="${esc(k)}">شيل</button></li>`).join('') || '<li>طلبك فاضي.</li>';
@@ -64,7 +65,11 @@ $('#order').addEventListener('submit', e => {
     $('#fModel').value && `الموديل: ${modelLabel($('#fModel').value)}`,
     $('#fYear').value && `سنة الصنع: ${$('#fYear').value}`,
     $('#fName').value && `الاسم: ${$('#fName').value}`].filter(Boolean).join('\n');
-  window.open(`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  // window.open بيتمنع جوه متصفحات التطبيقات، فبنفتح في نفس الصفحة ونسيب لينك احتياطي
+  const url = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
+  $('#waLink').href = url;
+  $('#waLink').hidden = false;
+  location.href = url;
 });
 
 (async () => {

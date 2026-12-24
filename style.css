@@ -86,3 +86,4 @@ label input,label select{display:block;width:100%;border:1px solid #8a948f;borde
 .note{font-size:.8rem;color:var(--mute);text-align:center;margin-top:6px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.rail{overflow-x:auto}}
+.walink{display:block;text-align:center;margin-top:10px;font-weight:700;color:#12663f}
