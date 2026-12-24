@@ -74,8 +74,11 @@ $('#order').addEventListener('submit', e => {
 
 (async () => {
   try {
-    [shop, parts, guide] = await Promise.all(['shop', 'parts', 'index'].map(n =>
-      fetch(`data/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); })));
+    const get = (u, o) => fetch(u, { cache: 'no-cache', ...o }).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const local = n => get(`data/${n}.json`);
+    // القطع من قاعدة البيانات، ولو وقعت بنرجع للملف المحفوظ
+    const live = DB.url ? get(`${DB.url}/rest/v1/parts?select=*&order=code`, { headers: { apikey: DB.key } }).catch(() => local('parts')) : local('parts');
+    [shop, parts, guide] = await Promise.all([local('shop'), live, local('index')]);
   } catch {
     $('#grid').innerHTML = `<p>المعروض مش بيحمّل دلوقتي. كلمنا على 01204493700.</p>`; return;
   }
