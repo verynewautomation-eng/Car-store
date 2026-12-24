@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قطع غيار إيسوزو استيراد | الحاج محمد راضي الخولي</title>
+<meta name="description" content="قطع غيار إيسوزو دبابة وفاستر ودي ماكس من 2000 إلى 2015، استيراد مستعمل. اختار القطعة وابعت الطلب على واتساب 01204493700.">
+<meta property="og:title" content="الخولي لقطع غيار إيسوزو">
+<meta property="og:image" content="images/door-red.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><b>الخولي</b><span>الحاج محمد راضي الخولي</span></a>
+  <a class="call" href="tel:01204493700">01204493700</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>قطع غيار إيسوزو من الشونة على طول</h1>
+    <p>دبابة وفاستر ودي ماكس، استيراد مستعمل. اختار موديل عربيتك وابعت طلبك على واتساب.</p>
+    <div class="models" id="models" role="group" aria-label="موديل العربية"></div>
+  </section>
+
+  <div class="rail" aria-label="من المعروض في الشونة"><div class="track" id="track"></div></div>
+
+  <section id="shop" class="wrap">
+    <h2>المعروض دلوقتي</h2>
+    <input id="q" type="search" placeholder="دوّر: باب، طارة، تابلوه، باكم…" aria-label="بحث عن قطعة">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>مش معروضة هنا، وممكن تكون موجودة في الشونة.</p>
+      <button type="button" id="askQ">ضيفها لطلبك واسأل عليها</button>
+    </div>
+  </section>
+
+  <section class="wrap index">
+    <h2>دليل القطع</h2>
+    <p>مش لاقي صورة قطعتك؟ اختارها بالاسم من هنا، والتوفر والسعر يتأكدوا على التليفون.</p>
+    <div id="guide"></div>
+  </section>
+
+  <section class="wrap how">
+    <h2>الطلب ماشي إزاي</h2>
+    <ol>
+      <li>تضيف القطع اللي عايزها لطلبك.</li>
+      <li>تكتب موديل العربية وسنتها وتبعت على واتساب.</li>
+      <li>نبعتلك صور القطعة نفسها وسعرها.</li>
+      <li>تتفق على الاستلام أو الشحن.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <b>الحاج محمد راضي الخولي</b>
+  <span>قطع غيار وعربيات نص نقل مستوردة</span>
+  <a href="tel:01204493700">01204493700</a>
+  <span id="extra"></span>
+</footer>
+
+<button class="bar" id="bar" type="button" hidden></button>
+
+<dialog id="detail" aria-label="تفاصيل القطعة"></dialog>
+<dialog id="cart" aria-labelledby="cartT">
+  <form id="order">
+    <div class="dhead"><h2 id="cartT">طلبك</h2><button type="button" class="x" data-close>إغلاق</button></div>
+    <ul id="lines"></ul>
+    <label>موديل العربية<select id="fModel"></select></label>
+    <label>سنة الصنع<input id="fYear" inputmode="numeric" maxlength="4" placeholder="مثلاً 2008"></label>
+    <label>اسمك ومحافظتك<input id="fName" placeholder="مثلاً: أحمد، الدقهلية"></label>
+    <button class="send">ابعت الطلب على واتساب</button>
+    <p class="note">مفيش دفع على الموقع. السعر يتأكد معاك الأول.</p>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

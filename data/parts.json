@@ -1,0 +1,202 @@
+[
+ {
+  "code": "KH-201",
+  "name": "باب قدام أحمر 3.0",
+  "also": "ضلفة قدام",
+  "category": "أبواب",
+  "models": [
+   "dmax1"
+  ],
+  "desc": "باب قدام بصاجه وكاوتشه، عليه علامة 3.0 iTEQ. الزجاج والمقبض يتأكدوا على التليفون.",
+  "price": null,
+  "available": true,
+  "image": "images/door-red.webp"
+ },
+ {
+  "code": "KH-202",
+  "name": "زوج أبواب قدام أحمر",
+  "also": "طقم بابين",
+  "category": "أبواب",
+  "models": [],
+  "desc": "بابين قدام نفس اللون، يمين وشمال.",
+  "price": null,
+  "available": true,
+  "image": "images/doors-red.webp"
+ },
+ {
+  "code": "KH-203",
+  "name": "باب أخضر غامق",
+  "also": "ضلفة",
+  "category": "أبواب",
+  "models": [],
+  "desc": "باب صاج مستورد لونه أخضر غامق.",
+  "price": null,
+  "available": true,
+  "image": "images/door-green.webp"
+ },
+ {
+  "code": "KH-204",
+  "name": "زوج أبواب لون غامق",
+  "also": "طقم بابين",
+  "category": "أبواب",
+  "models": [],
+  "desc": "بابين قدام لون غامق على بعض.",
+  "price": null,
+  "available": true,
+  "image": "images/doors-dark.webp"
+ },
+ {
+  "code": "KH-205",
+  "name": "زوج أبواب فضي",
+  "also": "طقم بابين",
+  "category": "أبواب",
+  "models": [],
+  "desc": "بابين قدام فضي.",
+  "price": null,
+  "available": true,
+  "image": "images/doors-silver.webp"
+ },
+ {
+  "code": "KH-206",
+  "name": "أبواب فضي وأبيض",
+  "also": "ضلف مستوردة",
+  "category": "أبواب",
+  "models": [],
+  "desc": "أكتر من باب متاح، فضي وأبيض. قول اللون والناحية اللي عايزها.",
+  "price": null,
+  "available": true,
+  "image": "images/doors-set.webp"
+ },
+ {
+  "code": "KH-401",
+  "name": "تابلوه رمادي كامل",
+  "also": "طبلون",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "تابلوه رمادي بفتحات الهوا والدرج، ملفوف استرتش.",
+  "price": null,
+  "available": true,
+  "image": "images/dash-grey.webp"
+ },
+ {
+  "code": "KH-402",
+  "name": "تابلوه بالعداد",
+  "also": "طبلون بالساعات",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "تابلوه ومعاه العداد ومفاتيح التكييف.",
+  "price": null,
+  "available": true,
+  "image": "images/dash-cluster.webp"
+ },
+ {
+  "code": "KH-403",
+  "name": "كرسي قدام",
+  "also": "كرسي السواق",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "كرسي قدام بمسند راس ومسند دراع.",
+  "price": null,
+  "available": true,
+  "image": "images/seat.webp"
+ },
+ {
+  "code": "KH-101",
+  "name": "صدر كامل بالسربنتينة",
+  "also": "وش العربية، شاسيه الردياتير",
+  "category": "صدر وتبريد",
+  "models": [],
+  "desc": "الصدر الأمامي ومعاه سربنتينة التكييف وفلتر الفريون. بيركب قدام الردياتير.",
+  "price": null,
+  "available": true,
+  "image": "images/front-1.webp"
+ },
+ {
+  "code": "KH-102",
+  "name": "صدر بالسربنتينة والمواسير",
+  "also": "وش أمامي",
+  "category": "صدر وتبريد",
+  "models": [],
+  "desc": "صدر أمامي بالسربنتينة ومواسير التكييف متعلقة عليه.",
+  "price": null,
+  "available": true,
+  "image": "images/front-2.webp"
+ },
+ {
+  "code": "KH-103",
+  "name": "ريشة مروحة الموتور",
+  "also": "مروحة التبريد",
+  "category": "صدر وتبريد",
+  "models": [],
+  "desc": "ريشة المروحة اللي ورا الردياتير.",
+  "price": null,
+  "available": true,
+  "image": "images/fan.webp"
+ },
+ {
+  "code": "KH-601",
+  "name": "إكصدام خلفي",
+  "also": "اكصدام ورّاني بدوّاسة",
+  "category": "إكصدامات",
+  "models": [],
+  "desc": "إكصدامات خلفية مستعملة مستوردة، ملفوفة. قول موديلك نختار المناسب.",
+  "price": null,
+  "available": true,
+  "image": "images/bumper.webp"
+ },
+ {
+  "code": "KH-501",
+  "name": "طارة دركسيون 4 برامق",
+  "also": "طارة، دريكسيون",
+  "category": "دركسيون",
+  "models": [],
+  "desc": "طارة أصلية بغطا النص وعليها علامة ISUZU.",
+  "price": null,
+  "available": true,
+  "image": "images/wheel-4.webp"
+ },
+ {
+  "code": "KH-502",
+  "name": "طارة دركسيون 3 برامق",
+  "also": "طارة سبورت",
+  "category": "دركسيون",
+  "models": [],
+  "desc": "طارة 3 برامق بتطعيمة فضي.",
+  "price": null,
+  "available": true,
+  "image": "images/wheel-3.webp"
+ },
+ {
+  "code": "KH-301",
+  "name": "باب صندوق خلفي D-MAX",
+  "also": "قلاب الصندوق، التيل جيت",
+  "category": "صاج وصندوق",
+  "models": [],
+  "desc": "باب الصندوق الورّاني أبيض وعليه كتابة ISUZU.",
+  "price": null,
+  "available": true,
+  "image": "images/tailgate.webp"
+ },
+ {
+  "code": "KH-302",
+  "name": "أغطية بلاستيك رمادي",
+  "also": "بطانة وتغطيات",
+  "category": "صاج وصندوق",
+  "models": [],
+  "desc": "قطع تغطية بلاستيك رمادي. ابعت صورة القطعة بتاعتك نطابقها.",
+  "price": null,
+  "available": true,
+  "image": "images/panels.webp"
+ },
+ {
+  "code": "KH-701",
+  "name": "سيرفو فرامل",
+  "also": "باكم الفرامل",
+  "category": "فرامل",
+  "models": [],
+  "desc": "السيرفو اللي بيخفف دوسة الفرامل. متاح أكتر من واحد.",
+  "price": null,
+  "available": true,
+  "image": "images/booster.webp"
+ }
+]
