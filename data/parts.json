@@ -198,5 +198,93 @@
   "price": null,
   "available": true,
   "image": "images/booster.webp"
+ },
+ {
+  "code": "KH-602",
+  "name": "إكصدام خلفي رمادي غامق",
+  "also": "اكصدام ورّاني",
+  "category": "إكصدامات",
+  "models": [],
+  "desc": "إكصدام خلفي رمادي غامق بمكان النمرة.",
+  "price": null,
+  "available": true,
+  "image": "images/bumper-rear-plate.webp"
+ },
+ {
+  "code": "KH-404",
+  "name": "تابلوهات كاملة بالعدادات",
+  "also": "طبلون بالساعات",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "أكتر من تابلوه بالعدادات، ملفوفين. قول موديلك.",
+  "price": null,
+  "available": true,
+  "image": "images/dash-black-set.webp"
+ },
+ {
+  "code": "KH-603",
+  "name": "إكصدامات نيكل",
+  "also": "اكصدام نيكل",
+  "category": "إكصدامات",
+  "models": [],
+  "desc": "أكتر من إكصدام نيكل ملفوف. قول موديلك.",
+  "price": null,
+  "available": true,
+  "image": "images/bumpers-chrome.webp"
+ },
+ {
+  "code": "KH-303",
+  "name": "باب صندوق ISUZU فضي",
+  "also": "قلاب الصندوق",
+  "category": "صاج وصندوق",
+  "models": [],
+  "desc": "باب صندوق فضي عليه كتابة ISUZU.",
+  "price": null,
+  "available": true,
+  "image": "images/tailgate-silver.webp"
+ },
+ {
+  "code": "KH-304",
+  "name": "قطشة أمامي (Holden)",
+  "also": "نص عربية",
+  "category": "صاج وصندوق",
+  "models": [],
+  "desc": "نص أمامي بالكبوت والإكصدام، استيراد من أستراليا.",
+  "price": null,
+  "available": true,
+  "image": "images/front-holden.webp"
+ },
+ {
+  "code": "KH-405",
+  "name": "كرسيين قدام رمادي",
+  "also": "كراسي قدام",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "كرسيين قماش رمادي بمساند راس. واحد منهم مقطوع من الجنب.",
+  "price": null,
+  "available": true,
+  "image": "images/seats-pair.webp"
+ },
+ {
+  "code": "KH-305",
+  "name": "سقف كابينة أبيض",
+  "also": "سقف",
+  "category": "صاج وصندوق",
+  "models": [],
+  "desc": "سقف كابينة أبيض.",
+  "price": null,
+  "available": true,
+  "image": "images/cab-roof.webp"
+ },
+ {
+  "code": "KH-406",
+  "name": "تابلوهات رمادي",
+  "also": "طبلون",
+  "category": "تابلوه وصالون",
+  "models": [],
+  "desc": "أكتر من تابلوه رمادي. قول موديلك.",
+  "price": null,
+  "available": true,
+  "image": "images/dash-grey-set.webp"
  }
 ]
