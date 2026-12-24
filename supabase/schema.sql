@@ -1,7 +1,7 @@
 create table public.parts (
   code text primary key check (code ~ '^KH-[0-9]{3,}$'),
   name text not null, also text not null default '', category text not null,
-  models text[] not null default '{}' check (models <@ array['faster','dmax1','dmax2']),
+  models text[] not null default '{}' check (models <@ array['old','faster','dmax1','dmax2','new']),
   "desc" text not null default '', price integer check (price > 0),
   available boolean not null default true, image text not null
 );

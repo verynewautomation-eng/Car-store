@@ -4,7 +4,7 @@
 
 ## مكان البيانات
 - القطع المعروضة دلوقتي في Supabase (مشروع elkholy-parts، جدول `parts`)، والمدير بيعدلها من `/admin.html`. أي تعديل بالبرومبت لازم يتعمل في الجدول مش في الملف.
-- `data/parts.json`: نسخة احتياطية بس، بتظهر لو القاعدة وقعت. الحقول: code (فريد KH-xxx، مايتغيرش ومايتعادش)، name، also (الاسم الدارج)، category (من shop.json)، models (faster / dmax1 / dmax2، وفاضية لو مش متأكد)، desc، price (رقم أو null)، available (false = اتباعت)، image.
+- `data/parts.json`: نسخة احتياطية بس، بتظهر لو القاعدة وقعت. الحقول: code (فريد KH-xxx، مايتغيرش ومايتعادش)، name، also (الاسم الدارج)، category (من shop.json)، models (old / faster / dmax1 / dmax2 / new، وفاضية لو مش متأكد)، desc، price (رقم أو null)، available (false = اتباعت)، image.
 - `data/index.json`: دليل القطع بالأسامي.
 - `data/shop.json`: الاسم والتليفون والعنوان والمواعيد والموديلات والأقسام.
 - التليفون مكتوب كمان في `index.html` (الهيدر والفوتر والوصف) و`app.js` (رسالة الخطأ).
