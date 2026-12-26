@@ -1,21 +1,17 @@
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-arabic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-arabic-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Alexandria';src:url(fonts/alexandria-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:'Plex Arabic';src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-arabic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Cairo';src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
 
 :root{--yard:#1f3d33;--zinc:#e8eae7;--paint:#fff;--ink:#17211d;--mute:#54615b;--chalk:#f2c230;--red:#b9151b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:400 16px/1.7 'Plex Arabic',system-ui,sans-serif;background:var(--zinc);color:var(--ink);padding-bottom:84px}
-h1,h2,h3,.brand b{font-family:Alexandria,'Plex Arabic',sans-serif;line-height:1.35}
+body{font:400 16px/1.7 'Cairo',system-ui,sans-serif;background:var(--zinc);color:var(--ink);padding-bottom:84px}
+h1,h2,h3,.brand b{font-family:Cairo,system-ui,sans-serif;line-height:1.35}
 h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -88,3 +84,4 @@ label input,label select{display:block;width:100%;border:1px solid #8a948f;borde
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.rail{overflow-x:auto}}
 .walink{display:block;text-align:center;margin-top:10px;font-weight:700;color:#12663f}
 #detail p{white-space:pre-line}
+#detail p{font-size:1.1rem;line-height:1.9}
