@@ -3,295 +3,321 @@
   "code": "KH-201",
   "name": "باب قدام أحمر 3.0",
   "also": "ضلفة قدام",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [
    "dmax1"
   ],
   "desc": "باب قدام بصاجه وكاوتشه، عليه علامة 3.0 iTEQ. الزجاج والمقبض يتأكدوا على التليفون.",
   "price": null,
   "available": true,
-  "image": "images/door-red.webp"
+  "image": "images/door-red.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-202",
   "name": "زوج أبواب قدام أحمر",
   "also": "طقم بابين",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "بابين قدام نفس اللون، يمين وشمال.",
   "price": null,
   "available": true,
-  "image": "images/doors-red.webp"
+  "image": "images/doors-red.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-203",
   "name": "باب أخضر غامق",
   "also": "ضلفة",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "باب صاج مستورد لونه أخضر غامق.",
   "price": null,
   "available": true,
-  "image": "images/door-green.webp"
+  "image": "images/door-green.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-204",
   "name": "زوج أبواب لون غامق",
   "also": "طقم بابين",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "بابين قدام لون غامق على بعض.",
   "price": null,
   "available": true,
-  "image": "images/doors-dark.webp"
+  "image": "images/doors-dark.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-205",
   "name": "زوج أبواب فضي",
   "also": "طقم بابين",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "بابين قدام فضي.",
   "price": null,
   "available": true,
-  "image": "images/doors-silver.webp"
+  "image": "images/doors-silver.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-206",
   "name": "أبواب فضي وأبيض",
   "also": "ضلف مستوردة",
-  "category": "أبواب",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "أكتر من باب متاح، فضي وأبيض. قول اللون والناحية اللي عايزها.",
   "price": null,
   "available": true,
-  "image": "images/doors-set.webp"
+  "image": "images/doors-set.webp",
+  "sub": "أبواب"
  },
  {
   "code": "KH-401",
   "name": "تابلوه رمادي كامل",
   "also": "طبلون",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [],
   "desc": "تابلوه رمادي بفتحات الهوا والدرج، ملفوف استرتش.",
   "price": null,
   "available": true,
-  "image": "images/dash-grey.webp"
+  "image": "images/dash-grey.webp",
+  "sub": "طابلون كامل"
  },
  {
   "code": "KH-402",
   "name": "تابلوه بالعداد",
   "also": "طبلون بالساعات",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [],
   "desc": "تابلوه ومعاه العداد ومفاتيح التكييف.",
   "price": null,
   "available": true,
-  "image": "images/dash-cluster.webp"
+  "image": "images/dash-cluster.webp",
+  "sub": "طابلون كامل"
  },
  {
   "code": "KH-403",
   "name": "كرسي قدام",
   "also": "كرسي السواق",
-  "category": "تابلوه وصالون",
+  "category": "الفرش والكراسي",
   "models": [],
   "desc": "كرسي قدام بمسند راس ومسند دراع.",
   "price": null,
   "available": true,
-  "image": "images/seat.webp"
+  "image": "images/seat.webp",
+  "sub": "كراسي قدام"
  },
  {
   "code": "KH-101",
   "name": "صدر كامل بالسربنتينة",
   "also": "وش العربية، شاسيه الردياتير",
-  "category": "صدر وتبريد",
+  "category": "الصاج",
   "models": [],
   "desc": "الصدر الأمامي ومعاه سربنتينة التكييف وفلتر الفريون. بيركب قدام الردياتير.",
   "price": null,
   "available": true,
-  "image": "images/front-1.webp"
+  "image": "images/front-1.webp",
+  "sub": "الصدر الأمامي"
  },
  {
   "code": "KH-102",
   "name": "صدر بالسربنتينة والمواسير",
   "also": "وش أمامي",
-  "category": "صدر وتبريد",
+  "category": "الصاج",
   "models": [],
   "desc": "صدر أمامي بالسربنتينة ومواسير التكييف متعلقة عليه.",
   "price": null,
   "available": true,
-  "image": "images/front-2.webp"
+  "image": "images/front-2.webp",
+  "sub": "الصدر الأمامي"
  },
  {
   "code": "KH-103",
   "name": "ريشة مروحة الموتور",
   "also": "مروحة التبريد",
-  "category": "صدر وتبريد",
+  "category": "التنك والتبريد",
   "models": [],
   "desc": "ريشة المروحة اللي ورا الردياتير.",
   "price": null,
   "available": true,
-  "image": "images/fan.webp"
+  "image": "images/fan.webp",
+  "sub": "مروحة"
  },
  {
   "code": "KH-601",
   "name": "إكصدام خلفي",
   "also": "اكصدام ورّاني بدوّاسة",
-  "category": "إكصدامات",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "إكصدامات خلفية مستعملة مستوردة، ملفوفة. قول موديلك نختار المناسب.",
   "price": null,
   "available": true,
-  "image": "images/bumper.webp"
+  "image": "images/bumper.webp",
+  "sub": "إكصدامات"
  },
  {
   "code": "KH-501",
   "name": "طارة دركسيون 4 برامق",
   "also": "طارة، دريكسيون",
-  "category": "دركسيون",
+  "category": "الدركسيون",
   "models": [],
   "desc": "طارة أصلية بغطا النص وعليها علامة ISUZU.",
   "price": null,
   "available": true,
-  "image": "images/wheel-4.webp"
+  "image": "images/wheel-4.webp",
+  "sub": "طارة"
  },
  {
   "code": "KH-502",
   "name": "طارة دركسيون 3 برامق",
   "also": "طارة سبورت",
-  "category": "دركسيون",
+  "category": "الدركسيون",
   "models": [],
   "desc": "طارة 3 برامق بتطعيمة فضي.",
   "price": null,
   "available": true,
-  "image": "images/wheel-3.webp"
+  "image": "images/wheel-3.webp",
+  "sub": "طارة"
  },
  {
   "code": "KH-301",
   "name": "باب صندوق خلفي D-MAX",
   "also": "قلاب الصندوق، التيل جيت",
-  "category": "صاج وصندوق",
+  "category": "الصاج",
   "models": [],
   "desc": "باب الصندوق الورّاني أبيض وعليه كتابة ISUZU.",
   "price": null,
   "available": true,
-  "image": "images/tailgate.webp"
+  "image": "images/tailgate.webp",
+  "sub": "باب الصندوق"
  },
  {
   "code": "KH-302",
   "name": "أغطية بلاستيك رمادي",
   "also": "بطانة وتغطيات",
-  "category": "صاج وصندوق",
+  "category": "الفرش والكراسي",
   "models": [],
   "desc": "قطع تغطية بلاستيك رمادي. ابعت صورة القطعة بتاعتك نطابقها.",
   "price": null,
   "available": true,
-  "image": "images/panels.webp"
+  "image": "images/panels.webp",
+  "sub": "بلاستيك الصالون"
  },
  {
   "code": "KH-701",
   "name": "سيرفو فرامل",
   "also": "باكم الفرامل",
-  "category": "فرامل",
+  "category": "العفشة والفرامل",
   "models": [],
   "desc": "السيرفو اللي بيخفف دوسة الفرامل. متاح أكتر من واحد.",
   "price": null,
   "available": true,
-  "image": "images/booster.webp"
+  "image": "images/booster.webp",
+  "sub": "سيرفو فرامل"
  },
  {
   "code": "KH-602",
   "name": "إكصدام خلفي رمادي غامق",
   "also": "اكصدام ورّاني",
-  "category": "إكصدامات",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "إكصدام خلفي رمادي غامق بمكان النمرة.",
   "price": null,
   "available": true,
-  "image": "images/bumper-rear-plate.webp"
+  "image": "images/bumper-rear-plate.webp",
+  "sub": "إكصدامات"
  },
  {
   "code": "KH-404",
   "name": "تابلوهات كاملة بالعدادات",
   "also": "طبلون بالساعات",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [],
   "desc": "أكتر من تابلوه بالعدادات، ملفوفين. قول موديلك.",
   "price": null,
   "available": true,
-  "image": "images/dash-black-set.webp"
+  "image": "images/dash-black-set.webp",
+  "sub": "طابلون كامل"
  },
  {
   "code": "KH-603",
   "name": "إكصدامات نيكل",
   "also": "اكصدام نيكل",
-  "category": "إكصدامات",
+  "category": "الكابينة والبودي",
   "models": [],
   "desc": "الإكصدام النيكل درجات: بتختلف في تخانة الصاج وطبقة النيكل والتشطيب. قول موديلك واسأل على الدرجة قبل السعر.",
   "price": null,
   "available": true,
-  "image": "images/bumpers-chrome.webp"
+  "image": "images/bumpers-chrome.webp",
+  "sub": "إكصدامات"
  },
  {
   "code": "KH-303",
   "name": "باب صندوق ISUZU فضي",
   "also": "قلاب الصندوق",
-  "category": "صاج وصندوق",
+  "category": "الصاج",
   "models": [],
   "desc": "باب صندوق فضي عليه كتابة ISUZU.",
   "price": null,
   "available": true,
-  "image": "images/tailgate-silver.webp"
+  "image": "images/tailgate-silver.webp",
+  "sub": "باب الصندوق"
  },
  {
   "code": "KH-304",
   "name": "قطشة أمامي (Holden)",
   "also": "نص عربية",
-  "category": "صاج وصندوق",
+  "category": "الصاج",
   "models": [],
   "desc": "نص أمامي بالكبوت والإكصدام، استيراد من أستراليا.",
   "price": null,
   "available": true,
-  "image": "images/front-holden.webp"
+  "image": "images/front-holden.webp",
+  "sub": "القطشة"
  },
  {
   "code": "KH-405",
   "name": "كرسيين قدام رمادي",
   "also": "كراسي قدام",
-  "category": "تابلوه وصالون",
+  "category": "الفرش والكراسي",
   "models": [],
   "desc": "كرسيين قماش رمادي بمساند راس. واحد منهم مقطوع من الجنب.",
   "price": null,
   "available": true,
-  "image": "images/seats-pair.webp"
+  "image": "images/seats-pair.webp",
+  "sub": "كراسي قدام"
  },
  {
   "code": "KH-305",
   "name": "سقف كابينة أبيض",
   "also": "سقف",
-  "category": "صاج وصندوق",
+  "category": "الصاج",
   "models": [],
   "desc": "سقف كابينة أبيض.",
   "price": null,
   "available": true,
-  "image": "images/cab-roof.webp"
+  "image": "images/cab-roof.webp",
+  "sub": "السقف والقوايم"
  },
  {
   "code": "KH-406",
   "name": "تابلوهات رمادي",
   "also": "طبلون",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [],
   "desc": "أكتر من تابلوه رمادي. قول موديلك.",
   "price": null,
   "available": true,
-  "image": "images/dash-grey-set.webp"
+  "image": "images/dash-grey-set.webp",
+  "sub": "طابلون كامل"
  },
  {
   "code": "KH-407",
   "name": "شاشة كماليات فاستر",
   "also": "شاشة ديجيتال، شاشة العداد",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [
    "old",
    "faster",
@@ -300,13 +326,14 @@
   "desc": "جاية منين: شرق آسيا.\nالحالة: استعمال، ومفيهاش عيوب.\nبتركب على: من 98 لحد 2005، سولار.\nاللي يميزها عن العادية: فيها عداد لفات الموتور ولمبة الحزام.\nالعدادات: السرعة ولفات الموتور والبنزين والحرارة.\nديجيتال: كل لمبات البيان، زي الحزام وفتح البيبان والسخانات والبطارية والسولار.\nالشكل: نواكل (الدايرتين) على السرعة ولفات الموتور، وإضاءة ليد مميزة، وكماليات عالية.\nتوصيل الفيشة يتأكد معاك على واتساب.",
   "price": null,
   "available": true,
-  "image": "images/cluster-digital.webp"
+  "image": "images/cluster-digital.webp",
+  "sub": "عداد وشاشة"
  },
  {
   "code": "KH-408",
   "name": "طابلون فاستر أسمر فل كماليات",
   "also": "تابلوه، طبلون، طابلون نيكل",
-  "category": "تابلوه وصالون",
+  "category": "التابلوه والعدادات",
   "models": [
    "old",
    "faster",
@@ -315,6 +342,7 @@
   "desc": "الحالة: زيرو، 99% والكمال لله.\nبيركب على: فاستر ودبابة، من 98 لحد 2005.\nالمميزات: أعلى كماليات في نوعه، وشاشة نيكل ديجيتال ووش نيكل.\nمعاه:\n١) دايرة الكهربا كاملة بوصلاتها، بحالة الزيرو.\n٢) شاسيه التابلوه الحديد كامل، بحالة الزيرو.\n٣) وصلات التكييف الخلفية الخاصة بالتابلوه بس (مش وصلات التكييف كاملة).\n٤) مفتاح تحكم في المرايات: ضم وفتح وظبط الزوايا.",
   "price": null,
   "available": true,
-  "image": "images/dash-faster-black.webp"
+  "image": "images/dash-faster-black.webp",
+  "sub": "طابلون كامل"
  }
 ]

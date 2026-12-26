@@ -1,8 +1,8 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let token = sessionStorage.getItem('kh-admin'), parts = [], shop, current;
+let token = sessionStorage.getItem('kh-admin'), parts = [], shop, current, tree, people = [];
 const say = t => { $('#msg').textContent = t; };
-const show = id => ['login', 'panel', 'edit'].forEach(x => $('#' + x).hidden = x !== id);
+const show = id => ['login', 'panel', 'edit', 'people'].forEach(x => $('#' + x).hidden = x !== id);
 function logout(t = '') { token = null; sessionStorage.removeItem('kh-admin'); show('login'); say(t); }
 
 async function api(path, o = {}) {
@@ -22,6 +22,7 @@ async function load() {
   // اللي مش في جدول المديرين مايدخلش
   if (!(await api('/rest/v1/admins?select=user_id')).length) return logout('الحساب ده مش مدير.');
   shop = await (await fetch('data/shop.json', { cache: 'no-cache' })).json();
+  tree = await (await fetch('data/tree.json', { cache: 'no-cache' })).json();
   parts = await api('/rest/v1/parts?select=*&order=code');
   show('panel'); list();
 }
@@ -30,14 +31,45 @@ function edit(p) {
   current = p;
   const f = $('#edit'); f.reset();
   $('#title').textContent = p ? `${p.name} (${p.code})` : 'قطعة جديدة';
-  f.category.innerHTML = shop.categories.map(c => `<option>${esc(c)}</option>`).join('');
+  f.elements.category.innerHTML = tree.map(d => `<option>${esc(d.name)}</option>`).join('');
+  if (p) f.elements.category.value = p.category;
+  subs(p?.sub);
   $('#models').querySelectorAll('label').forEach(l => l.remove());
   $('#models').insertAdjacentHTML('beforeend', shop.models.map(m => `<label><input type="checkbox" name="m" value="${m.id}"> ${esc(m.name)} ${esc(m.years)}</label>`).join(''));
-  for (const k of ['name', 'also', 'category', 'desc']) if (p) f.elements[k].value = p[k] ?? '';
+  for (const k of ['name', 'also', 'desc']) if (p) f.elements[k].value = p[k] ?? '';
   f.elements.available.checked = p ? p.available : true;
   f.querySelectorAll('[name=m]').forEach(c => c.checked = !!p && p.models.includes(c.value));
   show('edit'); say(''); scrollTo(0, 0);
 }
+
+function subs(value) {
+  const f = $('#edit').elements, d = tree.find(d => d.name === f.category.value);
+  f.sub.innerHTML = d.subs.map(s => `<option>${esc(s.name)}</option>`).join('');
+  if (value) f.sub.value = value;
+}
+
+function showPeople() {
+  const m = $('#pModel').value;
+  $('#plist').innerHTML = people.filter(c => !m || c.model === m).map(c => `<article style="border-bottom:1px solid #ccc;padding:10px 0">
+    <b>${esc(c.name)}</b> ${esc(c.governorate)}<br>${esc(shop.models.find(x => x.id === c.model)?.years || 'موديل مش محدد')} ${esc(c.year || '')} ${c.cab === 'double' ? 'دوبل' : c.cab === 'single' ? 'فرداني' : ''}<br>
+    ${esc(c.items.join('، '))}<br><a href="https://wa.me/2${esc(c.phone)}" target="_blank" rel="noopener">واتساب ${esc(c.phone)}</a>
+    <button type="button" data-del="${c.id}">امسح</button></article>`).join('') || '<p>مفيش عملاء مسجلين.</p>';
+}
+
+async function leads() {
+  people = await api('/rest/v1/customers?select=*&order=created_at.desc');
+  $('#pModel').innerHTML = '<option value="">كل الموديلات</option>' + shop.models.map(m => `<option value="${m.id}">${esc(m.name)} ${esc(m.years)}</option>`).join('');
+  show('people'); showPeople(); say(`${people.length} تسجيل`);
+}
+
+async function remove(id) {
+  if (!confirm('تمسح بيانات العميل ده نهائي؟')) return;
+  await api(`/rest/v1/customers?id=eq.${id}`, { method: 'DELETE' });
+  await leads();
+}
+
+$('#edit').elements.category.addEventListener('change', () => subs());
+$('#pModel').addEventListener('change', showPeople);
 
 // بنصغر الصورة لـ 1000px قبل الرفع
 async function upload(file, code) {
@@ -72,7 +104,7 @@ $('#edit').addEventListener('submit', async e => {
     const file = f.elements.photo.files[0];
     if (!current && !file) { say('القطعة الجديدة لازم لها صورة.'); return; }
     const row = {
-      code, name: f.elements.name.value.trim(), also: f.elements.also.value.trim(), category: f.elements.category.value,
+      code, name: f.elements.name.value.trim(), also: f.elements.also.value.trim(), category: f.elements.category.value, sub: f.elements.sub.value,
       models: [...f.querySelectorAll('[name=m]:checked')].map(c => c.value), desc: f.elements.desc.value.trim(),
       available: f.elements.available.checked,
       image: file ? await upload(file, code) : current.image,
@@ -89,6 +121,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.code) edit(parts.find(p => p.code === b.dataset.code));
   else if (b.id === 'add') edit(null);
+  else if (b.id === 'leads') leads().catch(e => say(e.message));
+  else if (b.dataset.del) remove(+b.dataset.del).catch(e => say(e.message));
+  else if (b.id === 'back2') { show('panel'); say(''); }
   else if (b.id === 'back') { show('panel'); say(''); }
   else if (b.id === 'out') logout();
 });

@@ -11,48 +11,52 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#"><b>الخولي</b><span>الحاج محمد راضي الخولي</span></a>
+  <a class="brand" href="#"><b>الخولي</b><span>قطع غيار إيسوزو استيراد</span></a>
   <a class="call" href="tel:01204493700">01204493700</a>
+  <div class="find">
+    <input id="q" type="search" placeholder="دوّر: باب، طارة، تابلوه…" aria-label="بحث عن قطعة">
+    <button type="button" id="mic" hidden aria-label="دوّر بصوتك"></button>
+  </div>
+  <p id="micMsg" role="status" hidden></p>
 </header>
 
 <main>
   <section class="hero">
-    <h1>قطع غيار إيسوزو من الشونة على طول</h1>
-    <p>دبابة وفاستر ودي ماكس، استيراد مستعمل من أستراليا. اختار موديل عربيتك وابعت طلبك على واتساب.</p>
+    <h1>عربيتك إيه؟</h1>
+    <p>دوس على رسمة عربيتك، وبعدين على القسم.</p>
     <div class="models" id="models" role="group" aria-label="موديل العربية"></div>
+  </section>
+
+  <section class="wrap">
+    <h2>الأقسام</h2>
+    <div class="depts" id="depts"></div>
   </section>
 
   <div class="rail" aria-label="من المعروض في الشونة"><div class="track" id="track"></div></div>
 
   <section id="shop" class="wrap">
-    <h2>المعروض دلوقتي</h2>
-    <div class="find">
-      <input id="q" type="search" placeholder="دوّر: باب، طارة، تابلوه، باكم…" aria-label="بحث عن قطعة">
-      <button type="button" id="mic" hidden>🎤 <span>دوّر بصوتك</span></button>
-    </div>
-    <p id="micMsg" role="status" hidden></p>
-    <div class="chips" id="chips"></div>
+    <h2 id="shopTitle">المعروض دلوقتي</h2>
+    <button type="button" id="clear" class="clear" hidden>ارجع لكل المعروض</button>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>
-      <p>مش معروضة هنا، وممكن تكون موجودة في الشونة.</p>
+      <p>مفيش صورة ليها دلوقتي، وممكن تكون موجودة في الشونة.</p>
       <button type="button" id="askQ">ضيفها لطلبك واسأل عليها</button>
     </div>
   </section>
 
-  <section class="wrap index">
-    <h2>دليل القطع</h2>
-    <p>مش لاقي صورة قطعتك؟ اختارها بالاسم من هنا، والتوفر والسعر على الواتساب.</p>
-    <div id="guide"></div>
+  <section class="wrap club">
+    <h2>سجّل عربيتك معانا</h2>
+    <ul>
+      <li>لما توصل بضاعة لعربيتك نبعتلك على الواتساب.</li>
+      <li>نوجهك لمراكز صيانة بنثق فيها، وليك عندها خصم.</li>
+      <li>حتى لو اشتريت قطعتك من برّه.</li>
+    </ul>
+    <button type="button" id="join">سجّل عربيتك</button>
   </section>
 
-  <section class="wrap how">
-    <h2>الطلب ماشي إزاي</h2>
-    <ol>
-      <li>تضيف القطع اللي عايزها لطلبك.</li>
-      <li>تكتب موديل العربية وسنتها وتبعت على واتساب.</li>
-      <li>نبعتلك صور القطعة نفسها وسعرها.</li>
-      <li>تتفق على الاستلام أو الشحن.</li>
-    </ol>
+  <section class="wrap index">
+    <h2>دليل القطع بالأسامي</h2>
+    <div id="guide"></div>
   </section>
 </main>
 
@@ -66,20 +70,37 @@
 
 <button class="bar" id="bar" type="button" hidden></button>
 
-<dialog id="detail" aria-label="تفاصيل القطعة"></dialog>
-<dialog id="cart" aria-labelledby="cartT">
+<dialog id="menu" class="sheet"></dialog>
+<dialog id="detail" class="sheet" aria-label="تفاصيل القطعة"></dialog>
+<dialog id="cart" class="sheet" aria-labelledby="cartT">
   <form id="order">
     <div class="dhead"><h2 id="cartT">طلبك</h2><button type="button" class="x" data-close>إغلاق</button></div>
     <ul id="lines"></ul>
-    <label>موديل العربية<select id="fModel"></select></label>
-    <label>سنة الصنع<input id="fYear" inputmode="numeric" maxlength="4" placeholder="مثلاً 2008"></label>
-    <label>اسمك ومحافظتك<input id="fName" placeholder="مثلاً: أحمد، الدقهلية"></label>
-    <button class="send">ابعت الطلب على واتساب</button>
+    <fieldset>
+      <legend>١. عربيتك</legend>
+      <label>الموديل<select id="fModel" required></select></label>
+      <div class="pick" role="radiogroup" aria-label="نوع الكابينة">
+        <label><input type="radio" name="cab" value="single"> كابينة واحدة</label>
+        <label><input type="radio" name="cab" value="double"> دوبل كابينة</label>
+      </div>
+      <label>سنة الصنع (لو عارفها)<input id="fYear" inputmode="numeric" maxlength="4" placeholder="2008"></label>
+    </fieldset>
+    <fieldset>
+      <legend>٢. بياناتك</legend>
+      <label>اسمك<input id="fName" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>رقم الواتساب<input id="fPhone" required inputmode="tel" maxlength="15" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+      <label>محافظتك<input id="fGov" maxlength="40" placeholder="الدقهلية"></label>
+      <label class="agree"><input type="checkbox" id="fOk"><span><b>تابعوني على الواتساب</b>
+        نحفظ اسمك ورقمك وعربيتك علشان نبلغك ببضاعة عربيتك ونرشحلك صيانة بخصم. مابندّيهاش لحد، وتطلب مسحها في أي وقت على 01204493700.</span></label>
+    </fieldset>
+    <p id="formMsg" role="status" hidden></p>
+    <button class="send" id="send">ابعت على واتساب</button>
     <a class="walink" id="waLink" hidden>واتساب مافتحش؟ دوس هنا</a>
-    <p class="note">مفيش دفع على الموقع. السعر يتأكد معاك الأول.</p>
+    <p class="note">مفيش دفع على الموقع. السعر على الواتساب.</p>
   </form>
 </dialog>
 <script src="config.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
