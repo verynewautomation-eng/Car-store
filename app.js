@@ -72,6 +72,37 @@ $('#order').addEventListener('submit', e => {
   location.href = url;
 });
 
+// البحث بالصوت: بيظهر بس في المتصفحات اللي بتدعمه
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+const FILLER = ['عايز','عاوز','عايزه','محتاج','محتاجه','هات','دور','دورلي','على','علي','عن','لو','سمحت','يا','حاج','بتاع','بتاعت','عربيه','عربية'];
+function voiceSearch() {
+  if (!Speech) return;
+  const mic = $('#mic'), msg = $('#micMsg'), label = mic.querySelector('span');
+  const say = t => { msg.textContent = t; msg.hidden = !t; };
+  let rec = null;
+  mic.hidden = false;
+  mic.addEventListener('click', () => {
+    if (rec) { rec.stop(); return; }
+    rec = new Speech();
+    rec.lang = 'ar-EG';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = e => {
+      const heard = e.results[0][0].transcript.replace(/[.،؟!]/g, ' ').trim();
+      $('#q').value = heard.split(/\s+/).filter(w => !FILLER.includes(w)).join(' ');
+      say(`سمعت: ${heard}`);
+      render();
+      $('#grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    rec.onerror = e => say(e.error === 'not-allowed' ? 'اسمح للموقع يستخدم الميكروفون، وجرب تاني.' : 'ماسمعتش كويس. دوس وقول اسم القطعة تاني.');
+    rec.onend = () => { rec = null; label.textContent = 'دوّر بصوتك'; mic.classList.remove('on'); };
+    say('');
+    label.textContent = 'سامعك… قول اسم القطعة';
+    mic.classList.add('on');
+    try { rec.start(); } catch { rec.onend(); say('البحث بالصوت مش شغال دلوقتي، اكتب اسم القطعة.'); }
+  });
+}
+
 (async () => {
   try {
     const get = (u, o) => fetch(u, { cache: 'no-cache', ...o }).then(r => { if (!r.ok) throw 0; return r.json(); });
@@ -90,5 +121,6 @@ $('#order').addEventListener('submit', e => {
   $('#guide').innerHTML = guide.map(g => `<details><summary>${esc(g.category)}</summary>${g.parts.map(p => `<div class="row"><div><b>${esc(p.name)}</b><p>${esc(p.also)}. ${esc(p.desc)}</p></div><button type="button" data-item="${esc(p.name)}">ضيف</button></div>`).join('')}</details>`).join('');
   $('#extra').textContent = [shop.address, shop.hours].filter(Boolean).join('، ');
   $('#q').addEventListener('input', render);
+  voiceSearch();
   render();
 })();

@@ -85,3 +85,8 @@ label input,label select{display:block;width:100%;border:1px solid #8a948f;borde
 .walink{display:block;text-align:center;margin-top:10px;font-weight:700;color:#12663f}
 #detail p{white-space:pre-line}
 #detail p{font-size:1.1rem;line-height:1.9}
+.find{display:flex;flex-wrap:wrap;gap:8px}
+.find #q{flex:1 1 200px;width:auto}
+#mic{flex:1 0 auto;min-height:52px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;font-size:1.1rem;padding:10px 16px}
+#mic.on{background:#b3261e}
+#mic[hidden]{display:none}
