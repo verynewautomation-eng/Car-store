@@ -147,3 +147,7 @@ label input:not([type=radio]):not([type=checkbox]),label select{display:block;wi
 #wPrev{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:8px 0}
 #wPrev[hidden]{display:none}
 #wantMsg{font-weight:700;margin-top:8px}
+
+.pin{display:grid;flex:none;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy)}
+footer a.pin,footer a.maplink{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.pin svg,.maplink svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
