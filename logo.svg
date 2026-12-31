@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="المهندس">
+<rect width="96" height="96" rx="20" fill="#ffb400"/>
+<g fill="#0f1b26">
+<!-- ترس: المهندس -->
+<path d="M48 7l4 0 2 7 6 2 6-4 6 5-3 6 4 5 7 0 3 8-6 3 0 3-9 0a26 26 0 0 0-40 0l-9 0 0-3-6-3 3-8 7 0 4-5-3-6 6-5 6 4 6-2 2-7z"/>
+<!-- وش ربع نقل -->
+<path d="M29 37h38l7 18H22z"/>
+<rect x="14" y="51" width="9" height="7" rx="2"/><rect x="73" y="51" width="9" height="7" rx="2"/>
+<rect x="18" y="54" width="60" height="24" rx="6"/>
+<rect x="22" y="76" width="13" height="11" rx="3"/><rect x="61" y="76" width="13" height="11" rx="3"/>
+</g>
+<path fill="#ffb400" d="M33 41h30l4.500 11h-39z"/>
+<g fill="#fff"><rect x="23" y="60" width="13" height="8" rx="3"/><rect x="60" y="60" width="13" height="8" rx="3"/></g>
+<g stroke="#ffb400" stroke-width="2.500"><path d="M40 61h16M40 66h16M26 73h44"/></g>
+</svg>
