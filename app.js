@@ -100,6 +100,7 @@ document.addEventListener('click', e => {
   else if ('sub' in b.dataset) { sel = b.dataset.sub.split('.').map(Number); $('#q').value = ''; $('#menu').close(); render(); goShop(); }
   else if ('model' in b.dataset) { model = model === b.dataset.model ? '' : b.dataset.model; $('#fModel').value = model; renderDepts(); render(); }
   else if (b.id === 'clear') { sel = null; model = ''; $('#q').value = ''; renderDepts(); render(); }
+  else if ('want' in b.dataset) { $('#wantMsg').hidden = $('#wantLink').hidden = true; if (model) $('#wModel').value = model; $('#req').showModal(); }
   else if ('close' in b.dataset) b.closest('dialog').close();
   else if (b.id === 'bar' || b.id === 'join') { render(); $('#cart').showModal(); }
   else if (b.id === 'askQ') { const v = wanted(); if (v && !has(v)) toggle(v); }
@@ -116,7 +117,11 @@ $('#order').addEventListener('submit', e => {
   const year = +digits($('#fYear').value), cab = $('input[name=cab]:checked')?.value || '';
   const row = { name: $('#fName').value.trim(), phone, governorate: $('#fGov').value.trim(), model: $('#fModel').value === 'unknown' ? '' : $('#fModel').value,
     year: year >= 1980 && year <= 2030 ? year : null, cab, items: cart.slice(0, 30).map(nameOf), consent: true };
-  // بنحفظ بس لو العميل وافق
+  if (cart.length) {
+    const { consent, ...order } = row;
+    saveOrder({ ...order, kind: 'order' }).catch(() => {});
+  }
+  // بيانات المتابعة بنحفظها بس لو العميل وافق
   if ($('#fOk').checked && DB.url) fetch(`${DB.url}/rest/v1/customers`, { method: 'POST', keepalive: true,
     headers: { apikey: DB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {});
   const msg = ['السلام عليكم يا حاج محمد،', cart.length ? 'عايز أسأل على:' : 'عايز أسجل عربيتي.', ...cart.map((k, i) => `${i + 1}. ${nameOf(k)}`),
@@ -127,6 +132,55 @@ $('#order').addEventListener('submit', e => {
   $('#waLink').href = url;
   $('#waLink').hidden = false;
   location.href = url;
+});
+
+const saveOrder = row => fetch(`${DB.url}/rest/v1/orders`, { method: 'POST', keepalive: true,
+  headers: { apikey: DB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+  .then(r => { if (!r.ok) throw new Error(r.status); });
+
+// بنصغر الصورة قبل الرفع (وده كمان بيشيل منها مكان التصوير)
+async function shrink(file) {
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: img.width * k, height: img.height * k });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const make = type => new Promise(r => c.toBlob(r, type, .82));
+  const webp = await make('image/webp');
+  return webp.type === 'image/webp' ? webp : make('image/jpeg');
+}
+
+$('#wPhoto').addEventListener('change', e => {
+  const f = e.target.files[0], p = $('#wPrev');
+  p.hidden = !f;
+  if (f) p.src = URL.createObjectURL(f);
+});
+
+$('#want').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msgEl = $('#wantMsg'), btn = $('#wSend'), link = $('#wantLink');
+  const say = t => { msgEl.textContent = t; msgEl.hidden = false; };
+  const phone = digits($('#wPhone').value);
+  if (!/^01[0125]\d{8}$/.test(phone)) { say('رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01.'); $('#wPhone').focus(); return; }
+  const year = +digits($('#wYear').value);
+  const row = { kind: 'request', name: $('#wName').value.trim(), phone, governorate: $('#wGov').value.trim(),
+    model: $('#wModel').value === 'unknown' ? '' : $('#wModel').value, year: year >= 1980 && year <= 2030 ? year : null,
+    cab: $('input[name=wcab]:checked')?.value || '', note: $('#wNote').value.trim() };
+  btn.disabled = true; link.hidden = true; say('بنرفع الصورة…');
+  const wa = text => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(text)}`;
+  try {
+    const blob = await shrink($('#wPhoto').files[0]);
+    row.photo = `${crypto.randomUUID()}.${blob.type.split('/')[1]}`;
+    const up = await fetch(`${DB.url}/storage/v1/object/requests/${row.photo}`, { method: 'POST', headers: { apikey: DB.key, 'Content-Type': blob.type }, body: blob });
+    if (!up.ok) throw new Error(up.status);
+    await saveOrder(row);
+    e.target.reset(); $('#wPrev').hidden = true;
+    say('طلبك وصلنا، وهنرد عليك على الواتساب.');
+    link.href = wa(`السلام عليكم، بعت طلب قطعة بالصورة من الموقع.\nالاسم: ${row.name}\nالرقم: ${phone}`);
+  } catch {
+    say('الطلب ماوصلش. جرّب تاني، أو ابعت الصورة على الواتساب.');
+    link.href = wa('السلام عليكم، عايز قطعة مش لاقيها على الموقع، وهبعت صورتها.');
+  }
+  link.hidden = false; btn.disabled = false;
 });
 
 // البحث بالصوت: بيظهر بس في المتصفحات اللي بتدعمه
@@ -172,6 +226,7 @@ function voiceSearch() {
   }
   $('#models').innerHTML = shop.models.map(m => `<button type="button" data-model="${m.id}">${truck(m.id)}<b>${esc(m.name)}</b><small>${esc(m.years)}</small></button>`).join('');
   $('#fModel').innerHTML = '<option value="" disabled selected>اختار الموديل</option>' + shop.models.map(m => `<option value="${m.id}">${esc(m.name)} ${esc(m.years)}</option>`).join('') + '<option value="unknown">مش متأكد</option>';
+  $('#wModel').innerHTML = $('#fModel').innerHTML;
   renderDepts();
   const tags = parts.filter(p => p.available).map(p => `<button type="button" class="tag" data-open="${esc(p.code)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.name)}</span></button>`).join('');
   $('#track').innerHTML = tags + tags; // مرتين علشان الشريط يلف من غير قطع

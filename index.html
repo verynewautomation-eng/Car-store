@@ -46,6 +46,12 @@
     </div>
   </section>
 
+  <section class="wrap want">
+    <h2>ملقتش اللي بتدوّر عليه؟</h2>
+    <p>صوّر القطعة اللي عايزها، واكتب عربيتك، وإحنا ندوّرلك عليها.</p>
+    <button type="button" data-want>ارفع صورة القطعة</button>
+  </section>
+
   <section class="wrap club">
     <h2>سجّل عربيتك معانا</h2>
     <ul>
@@ -96,10 +102,41 @@
       <label class="agree"><input type="checkbox" id="fOk"><span><b>تابعوني على الواتساب</b>
         نحفظ اسمك ورقمك وعربيتك علشان نبلغك ببضاعة عربيتك ونرشحلك صيانة بخصم. مابندّيهاش لحد، وتطلب مسحها في أي وقت على 01204493700.</span></label>
     </fieldset>
+    <p class="note">طلبك بيتسجل عندنا باسمك ورقمك علشان نتابعه معاك.</p>
     <p id="formMsg" role="status" hidden></p>
     <button class="send" id="send">ابعت على واتساب</button>
     <a class="walink" id="waLink" hidden>واتساب مافتحش؟ دوس هنا</a>
     <p class="note">مفيش دفع على الموقع. السعر على الواتساب.</p>
+  </form>
+</dialog>
+<dialog id="req" class="sheet" aria-labelledby="reqT">
+  <form id="want">
+    <div class="dhead"><h2 id="reqT">قطعة مش موجودة</h2><button type="button" class="x" data-close>إغلاق</button></div>
+    <fieldset>
+      <legend>١. القطعة</legend>
+      <label>صورة القطعة (من غير وشوش أو أوراق عربيات)<input id="wPhoto" type="file" accept="image/*" required></label>
+      <img id="wPrev" alt="الصورة اللي اخترتها" hidden>
+      <label>اسمها أو وصفها (لو تعرف)<input id="wNote" maxlength="500"></label>
+    </fieldset>
+    <fieldset>
+      <legend>٢. عربيتك</legend>
+      <label>الموديل<select id="wModel" required></select></label>
+      <div class="pick" role="radiogroup" aria-label="نوع الكابينة">
+        <label><input type="radio" name="wcab" value="single"> كابينة واحدة</label>
+        <label><input type="radio" name="wcab" value="double"> دوبل كابينة</label>
+      </div>
+      <label>سنة الصنع (لو عارفها)<input id="wYear" inputmode="numeric" maxlength="4"></label>
+    </fieldset>
+    <fieldset>
+      <legend>٣. بياناتك</legend>
+      <label>اسمك<input id="wName" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>رقم الواتساب<input id="wPhone" required inputmode="tel" maxlength="15" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+      <label>محافظتك<input id="wGov" maxlength="40"></label>
+    </fieldset>
+    <p class="note">الصورة وبياناتك بنشوفها إحنا بس، علشان نرد عليك.</p>
+    <p id="wantMsg" role="status" hidden></p>
+    <button class="send" id="wSend">ابعت الطلب</button>
+    <a class="walink" id="wantLink" hidden>كلمنا على واتساب</a>
   </form>
 </dialog>
 <script src="config.js"></script>

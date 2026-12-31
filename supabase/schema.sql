@@ -77,3 +77,40 @@ create policy admin_read_customers on public.customers for select to authenticat
 create policy admin_delete_customers on public.customers for delete to authenticated
   using (exists (select 1 from public.admins where user_id = (select auth.uid())));
 alter table public.parts add column photos text[] not null default '{}' check (cardinality(photos) <= 8);
+
+-- الطلبات، طلبات القطع بالصورة، والمسح القابل للرجوع
+alter table public.parts add column deleted boolean not null default false;
+drop policy read_parts on public.parts;
+create policy read_parts on public.parts for select to anon using (not deleted);
+create policy read_parts_signed_in on public.parts for select to authenticated
+  using (not deleted or exists (select 1 from public.admins where user_id = (select auth.uid())));
+create table public.orders (
+  id bigint generated always as identity primary key, created_at timestamptz not null default now(),
+  kind text not null check (kind in ('order','request')),
+  status text not null default 'new' check (status in ('new','contacted','done','cancelled')),
+  name text not null check (char_length(name) between 2 and 60),
+  phone text not null check (phone ~ '^01[0125][0-9]{8}$'),
+  governorate text not null default '' check (char_length(governorate) <= 40),
+  model text not null default '' check (model in ('','old','faster','dmax1','dmax2','new')),
+  year integer check (year between 1980 and 2030),
+  cab text not null default '' check (cab in ('','single','double')),
+  items text[] not null default '{}' check (cardinality(items) <= 30 and char_length(array_to_string(items, '')) <= 3000),
+  note text not null default '' check (char_length(note) <= 500),
+  photo text not null default '' check (photo = '' or photo ~ '^[0-9a-f-]{36}\.(webp|jpeg)$'),
+  check (kind <> 'request' or photo <> '')
+);
+alter table public.orders enable row level security;
+revoke all on public.orders from anon, authenticated;
+grant insert (kind, name, phone, governorate, model, year, cab, items, note, photo) on public.orders to anon, authenticated;
+grant select, delete on public.orders to authenticated;
+grant update (status) on public.orders to authenticated;
+create policy add_order on public.orders for insert to anon, authenticated with check (status = 'new');
+create policy admin_read_orders on public.orders for select to authenticated using (exists (select 1 from public.admins where user_id = (select auth.uid())));
+create policy admin_edit_orders on public.orders for update to authenticated using (exists (select 1 from public.admins where user_id = (select auth.uid()))) with check (exists (select 1 from public.admins where user_id = (select auth.uid())));
+create policy admin_delete_orders on public.orders for delete to authenticated using (exists (select 1 from public.admins where user_id = (select auth.uid())));
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('requests', 'requests', false, 2097152, array['image/webp','image/jpeg']);
+create policy upload_request_photo on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'requests' and name ~ '^[0-9a-f-]{36}\.(webp|jpeg)$');
+create policy admin_read_request_photo on storage.objects for select to authenticated using (bucket_id = 'requests' and exists (select 1 from public.admins where user_id = (select auth.uid())));
+create policy admin_delete_request_photo on storage.objects for delete to authenticated using (bucket_id = 'requests' and exists (select 1 from public.admins where user_id = (select auth.uid())));

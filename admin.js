@@ -1,8 +1,8 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let token = sessionStorage.getItem('kh-admin'), parts = [], shop, current, tree, people = [];
+let token = sessionStorage.getItem('kh-admin'), parts = [], shop, current, tree, people = [], orders = [];
 const say = t => { $('#msg').textContent = t; };
-const show = id => ['login', 'panel', 'edit', 'people'].forEach(x => $('#' + x).hidden = x !== id);
+const show = id => ['login', 'panel', 'edit', 'people', 'orderView'].forEach(x => $('#' + x).hidden = x !== id);
 function logout(t = '') { token = null; sessionStorage.removeItem('kh-admin'); show('login'); say(t); }
 
 async function api(path, o = {}) {
@@ -13,9 +13,62 @@ async function api(path, o = {}) {
 }
 
 function list() {
-  const q = $('#find').value.trim();
-  $('#list').innerHTML = parts.filter(p => `${p.name} ${p.also} ${p.code}`.includes(q)).map(p =>
-    `<button type="button" class="item" data-code="${esc(p.code)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.name)} (${esc(p.code)})<br>${p.available ? 'موجودة' : 'اتباعت'}</span></button>`).join('');
+  const q = $('#find').value.trim(), d = $('#fDept').value, s = $('#fSub').value, gone = $('#trash').checked;
+  const found = parts.filter(p => p.deleted === gone && (!d || p.category === d) && (!s || p.sub === s) && `${p.name} ${p.also} ${p.code}`.includes(q));
+  $('#list').innerHTML = found.map(p => `<div class="row2"><button type="button" class="item" data-code="${esc(p.code)}"><img src="${esc(p.image)}" alt=""><span>${esc(p.name)} (${esc(p.code)})<br>${p.available ? 'موجودة' : 'اتباعت'}</span></button>${gone
+    ? `<button type="button" data-back="${esc(p.code)}">رجّع</button>` : `<button type="button" data-hide="${esc(p.code)}">امسح</button>`}</div>`).join('') || '<p>مفيش منتجات هنا.</p>';
+}
+
+function filterSubs() {
+  const d = tree.find(d => d.name === $('#fDept').value);
+  $('#fSub').innerHTML = '<option value="">كل الفرعي</option>' + (d?.subs || []).map(s => `<option>${esc(s.name)}</option>`).join('');
+}
+
+// المسح بيخفي المنتج من الموقع، ويفضل ممكن ترجّعه، وكوده مايتعادش
+async function setDeleted(code, deleted) {
+  const p = parts.find(p => p.code === code);
+  if (deleted && !confirm(`تمسح «${p.name}» من الموقع؟`)) return;
+  const done = await api(`/rest/v1/parts?code=eq.${code}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify({ deleted }) });
+  if (!done?.length) throw new Error('ماتنفذش');
+  p.deleted = deleted; list(); say(`${deleted ? 'اتمسح' : 'رجع'}: ${p.name}`);
+}
+
+const STATUS = { new: 'جديد', contacted: 'كلمناه', done: 'خلص', cancelled: 'اتلغى' };
+const carOf = c => [shop.models.find(x => x.id === c.model)?.years || 'موديل مش محدد', c.year, c.cab === 'double' ? 'دوبل' : c.cab === 'single' ? 'فرداني' : ''].filter(Boolean).join('، ');
+
+function showOrders() {
+  const f = $('#oStatus').value;
+  $('#olist').innerHTML = orders.filter(o => !f || o.status === f).map(o => `<article class="order">
+    <b>${o.kind === 'request' ? 'قطعة مش موجودة' : 'طلب'} #${o.id}</b> ${esc(new Date(o.created_at).toLocaleString('ar-EG'))}<br>
+    ${esc(o.name)} ${esc(o.governorate)}<br>${esc(carOf(o))}<br>${esc(o.items.join('، '))}${o.note ? `<br>${esc(o.note)}` : ''}
+    ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.url)}" alt="صورة القطعة المطلوبة"></a>` : ''}
+    <br><a href="https://wa.me/2${esc(o.phone)}" target="_blank" rel="noopener">واتساب ${esc(o.phone)}</a>
+    <label>الحالة<select data-order="${o.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <button type="button" data-odel="${o.id}">امسح الطلب</button></article>`).join('') || '<p>مفيش طلبات.</p>';
+}
+
+async function loadOrders() {
+  orders = await api('/rest/v1/orders?select=*&order=created_at.desc&limit=200');
+  // صور الطلبات خاصة، بنعمل لينك مؤقت للمدير بس
+  await Promise.all(orders.filter(o => o.photo).map(async o => {
+    const s = await api(`/storage/v1/object/sign/requests/${o.photo}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) }).catch(() => null);
+    if (s?.signedURL) o.url = `${DB.url}/storage/v1${s.signedURL}`;
+  }));
+  show('orderView'); showOrders(); say(`${orders.filter(o => o.status === 'new').length} طلب جديد`);
+}
+
+async function setStatus(id, status) {
+  const done = await api(`/rest/v1/orders?id=eq.${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify({ status }) });
+  if (!done?.length) throw new Error('ماتحفظش');
+  orders.find(o => o.id === id).status = status; showOrders(); say(`طلب #${id}: ${STATUS[status]}`);
+}
+
+async function removeOrder(id) {
+  const o = orders.find(o => o.id === id);
+  if (!confirm(`تمسح الطلب #${id} نهائي؟`)) return;
+  if (o.photo) await api(`/storage/v1/object/requests/${o.photo}`, { method: 'DELETE' });
+  await api(`/rest/v1/orders?id=eq.${id}`, { method: 'DELETE' });
+  await loadOrders();
 }
 
 async function load() {
@@ -24,7 +77,9 @@ async function load() {
   shop = await (await fetch('data/shop.json', { cache: 'no-cache' })).json();
   tree = await (await fetch('data/tree.json', { cache: 'no-cache' })).json();
   parts = await api('/rest/v1/parts?select=*&order=code');
-  show('panel'); list();
+  $('#fDept').innerHTML = '<option value="">كل الأقسام</option>' + tree.map(d => `<option>${esc(d.name)}</option>`).join('');
+  $('#oStatus').innerHTML = '<option value="">كل الحالات</option>' + Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  filterSubs(); show('panel'); list();
 }
 
 function edit(p) {
@@ -136,11 +191,21 @@ document.addEventListener('click', e => {
   else if (b.id === 'leads') leads().catch(e => say(e.message));
   else if (b.dataset.drop) { extra = extra.filter(x => x !== b.dataset.drop); thumbs(); }
   else if (b.dataset.del) remove(+b.dataset.del).catch(e => say(e.message));
+  else if (b.dataset.hide) setDeleted(b.dataset.hide, true).catch(e => say(e.message));
+  else if (b.dataset.back) setDeleted(b.dataset.back, false).catch(e => say(e.message));
+  else if (b.id === 'orders' || b.id === 'refresh') loadOrders().catch(e => say(e.message));
+  else if (b.dataset.odel) removeOrder(+b.dataset.odel).catch(e => say(e.message));
+  else if (b.id === 'back3') { show('panel'); say(''); }
   else if (b.id === 'back2') { show('panel'); say(''); }
   else if (b.id === 'back') { show('panel'); say(''); }
   else if (b.id === 'out') logout();
 });
 $('#find').addEventListener('input', list);
+$('#trash').addEventListener('change', list);
+$('#fDept').addEventListener('change', () => { filterSubs(); list(); });
+$('#fSub').addEventListener('change', list);
+$('#oStatus').addEventListener('change', showOrders);
+$('#olist').addEventListener('change', e => { if (e.target.dataset.order) setStatus(+e.target.dataset.order, e.target.value).catch(e => say(e.message)); });
 
 if (!DB.url) { show(); say('لسه قاعدة البيانات ماتوصلتش.'); }
 else if (token) load().catch(() => logout());
