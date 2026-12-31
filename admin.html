@@ -38,7 +38,9 @@
     <fieldset id="models"><legend>الموديلات (سيبها فاضية لو مش متأكد)</legend></fieldset>
     <label>الوصف<textarea name="desc" rows="4"></textarea></label>
     <label><input name="available" type="checkbox"> موجودة (شيل العلامة لو اتباعت)</label>
-    <label>صورة (من غير وشوش أو أوراق عربيات)<input name="photo" type="file" accept="image/*"></label>
+    <label>الصورة الأساسية (من غير وشوش أو أوراق عربيات)<input name="photo" type="file" accept="image/*"></label>
+    <div id="thumbs"></div>
+    <label>صور زيادة للقطعة (تقدر تختار أكتر من صورة، لحد 8)<input name="more" type="file" accept="image/*" multiple></label>
     <button class="send">احفظ</button> <button type="button" id="back">رجوع</button>
   </form>
 </main>

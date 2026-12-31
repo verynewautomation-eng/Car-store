@@ -76,3 +76,4 @@ create policy admin_read_customers on public.customers for select to authenticat
   using (exists (select 1 from public.admins where user_id = (select auth.uid())));
 create policy admin_delete_customers on public.customers for delete to authenticated
   using (exists (select 1 from public.admins where user_id = (select auth.uid())));
+alter table public.parts add column photos text[] not null default '{}' check (cardinality(photos) <= 8);

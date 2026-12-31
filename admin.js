@@ -38,6 +38,7 @@ function edit(p) {
   $('#models').insertAdjacentHTML('beforeend', shop.models.map(m => `<label><input type="checkbox" name="m" value="${m.id}"> ${esc(m.name)} ${esc(m.years)}</label>`).join(''));
   for (const k of ['name', 'also', 'desc']) if (p) f.elements[k].value = p[k] ?? '';
   f.elements.available.checked = p ? p.available : true;
+  extra = [...(p?.photos || [])]; thumbs();
   f.querySelectorAll('[name=m]').forEach(c => c.checked = !!p && p.models.includes(c.value));
   show('edit'); say(''); scrollTo(0, 0);
 }
@@ -46,6 +47,11 @@ function subs(value) {
   const f = $('#edit').elements, d = tree.find(d => d.name === f.category.value);
   f.sub.innerHTML = d.subs.map(s => `<option>${esc(s.name)}</option>`).join('');
   if (value) f.sub.value = value;
+}
+
+let extra = [];
+function thumbs() {
+  $('#thumbs').innerHTML = [current?.image, ...extra].filter(Boolean).map((src, i) => `<figure style="display:inline-block;margin:4px;text-align:center"><img src="${esc(src)}" alt="" style="width:80px;height:80px;object-fit:cover;display:block">${i || !current?.image ? `<button type="button" data-drop="${esc(src)}">شيل</button>` : 'الأساسية'}</figure>`).join('');
 }
 
 function showPeople() {
@@ -103,7 +109,12 @@ $('#edit').addEventListener('submit', async e => {
     const code = current?.code ?? `KH-${Math.max(800, ...parts.map(p => +p.code.slice(3))) + 1}`;
     const file = f.elements.photo.files[0];
     if (!current && !file) { say('القطعة الجديدة لازم لها صورة.'); return; }
+    const more = [...f.elements.more.files];
+    if (extra.length + more.length > 8) { say('أقصى عدد للصور الزيادة 8.'); return; }
+    const added = [];
+    for (const [i, x] of more.entries()) added.push(await upload(x, `${code}-${i}`));
     const row = {
+      photos: [...extra, ...added],
       code, name: f.elements.name.value.trim(), also: f.elements.also.value.trim(), category: f.elements.category.value, sub: f.elements.sub.value,
       models: [...f.querySelectorAll('[name=m]:checked')].map(c => c.value), desc: f.elements.desc.value.trim(),
       available: f.elements.available.checked,
@@ -122,6 +133,7 @@ document.addEventListener('click', e => {
   if (b.dataset.code) edit(parts.find(p => p.code === b.dataset.code));
   else if (b.id === 'add') edit(null);
   else if (b.id === 'leads') leads().catch(e => say(e.message));
+  else if (b.dataset.drop) { extra = extra.filter(x => x !== b.dataset.drop); thumbs(); }
   else if (b.dataset.del) remove(+b.dataset.del).catch(e => say(e.message));
   else if (b.id === 'back2') { show('panel'); say(''); }
   else if (b.id === 'back') { show('panel'); say(''); }

@@ -137,3 +137,5 @@ label input:not([type=radio]):not([type=checkbox]),label select{display:block;wi
 @keyframes pop{50%{transform:scale(1.07)}}
 @keyframes beat{50%{transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.rail{overflow-x:auto}}
+.gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gallery img{flex:0 0 100%;min-width:0;scroll-snap-align:center}

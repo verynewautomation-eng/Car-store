@@ -79,7 +79,7 @@ const wanted = () => $('#q').value.trim() || (current() ? current().s.name : '')
 function open(code) {
   const p = parts.find(p => p.code === code), d = $('#detail');
   d.innerHTML = `<div class="dhead"><h2>${esc(p.name)}</h2><button type="button" class="x" data-close>إغلاق</button></div>
-    <img src="${esc(p.image)}" alt="${esc(p.name)}">${speakBtn(`${p.name}. ${p.desc}`)}<p>${esc(p.desc)}</p><p>بيتقال عليها: ${esc(p.also)}</p>
+    <div class="gallery">${[p.image, ...(p.photos || [])].map(s => `<img src="${esc(s)}" alt="${esc(p.name)}">`).join('')}</div>${p.photos?.length ? '<p>اسحب علشان تشوف باقي الصور.</p>' : ''}${speakBtn(`${p.name}. ${p.desc}`)}<p>${esc(p.desc)}</p><p>بيتقال عليها: ${esc(p.also)}</p>
     <p>كود القطعة: ${esc(p.code)}. ${esc(price(p))}</p>${addBtn(p)}`;
   d.showModal();
 }
