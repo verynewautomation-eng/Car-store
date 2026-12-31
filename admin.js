@@ -94,9 +94,10 @@ async function upload(file, code) {
 $('#login').addEventListener('submit', async e => {
   e.preventDefault(); say('لحظة…');
   try {
-    const email = `${$('#user').value.trim().toLowerCase()}@elkholy.example`;
+    const typed = $('#user').value.trim().toLowerCase();
+    const email = typed.includes('@') ? typed : `${typed}@elkholy.example`;
     const r = await fetch(`${DB.url}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: DB.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: $('#pass').value }) });
-    if (!r.ok) return say('اسم المستخدم أو الباسورد غلط.');
+    if (!r.ok) return say('الإيميل أو الباسورد غلط.');
     token = (await r.json()).access_token; sessionStorage.setItem('kh-admin', token);
     $('#pass').value = ''; say(''); await load();
   } catch { say('مفيش اتصال، جرّب تاني.'); }
